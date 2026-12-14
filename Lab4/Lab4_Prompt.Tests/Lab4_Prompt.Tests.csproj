@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Консольные тесты без дополнительных пакетов -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <!-- Ссылка на основной проект -->
+    <ItemGroup>
+        <ProjectReference Include="../Lab4_Prompt/Lab4_Prompt.csproj" />
+    </ItemGroup>
+
+</Project>

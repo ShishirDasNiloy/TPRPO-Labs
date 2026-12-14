@@ -1,0 +1,89 @@
+<!-- Главное окно приложения -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Lab4_Prompt.Form1"
+        Title="Нилой — Лабораторная работа №4"
+        Width="900" Height="550" MinWidth="650" MinHeight="400"
+        WindowStartupLocation="CenterScreen" RequestedThemeVariant="Light"
+        Background="#F5F6F8">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="White" BorderBrush="#DDDDDD"
+                BorderThickness="0,0,0,1" Padding="8,4">
+            <Menu>
+                <MenuItem Header="Создать список" Click="создатьСписокToolStripMenuItem_Click" />
+                <MenuItem Header="Подключить список" Click="подключитьСписокToolStripMenuItem_Click" />
+                <MenuItem Header="Упорядочить" Click="упорядочитьToolStripMenuItem_Click" />
+            </Menu>
+        </Border>
+        <Border DockPanel.Dock="Bottom" Background="#ECEEF2" BorderBrush="#DDDDDD"
+                BorderThickness="0,1,0,0" Padding="12,8">
+            <TextBlock x:Name="toolStripStatusLabel2" Text="Готово" Foreground="#444444"
+                       FontSize="13" TextWrapping="Wrap" />
+        </Border>
+        <Grid Margin="16" RowDefinitions="Auto,*">
+            <!-- Панель управления и отдельный список -->
+            <Grid ColumnDefinitions="*,220" Margin="0,0,0,12">
+                <StackPanel Spacing="10" Margin="0,0,12,0">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Подсказка в таблице" FontSize="24" FontWeight="SemiBold" Foreground="#222222" />
+                        <TextBlock Text="Лабораторная работа №4" FontSize="14" Foreground="#666666" />
+                    </StackPanel>
+                    <WrapPanel Orientation="Horizontal">
+                        <Button x:Name="addRowButton" Content="+ Добавить строку" Background="#2563EB"
+                                Foreground="White" CornerRadius="6" Padding="14,8" Margin="0,0,8,4" />
+                        <Button x:Name="deleteRowButton" Content="− Удалить строку" Background="White"
+                                Foreground="#C62828" BorderBrush="#DDDDDD" BorderThickness="1"
+                                CornerRadius="6" Padding="14,8" Margin="0,0,0,4" />
+                    </WrapPanel>
+                    <CheckBox x:Name="onlyFromPrompt" Content="Заполнять только из подсказки" FontSize="14" />
+                </StackPanel>
+                <StackPanel x:Name="listPanel" Grid.Column="1" IsVisible="False" Spacing="4">
+                    <TextBlock Text="Список подсказок" FontWeight="SemiBold" />
+                    <DataGrid x:Name="menuListGrid" AutoGenerateColumns="False" HeadersVisibility="None"
+                              IsReadOnly="True" SelectionMode="Single" Height="96" RowHeight="30"
+                              Background="White" BorderBrush="#2563EB" BorderThickness="1"
+                              CanUserSortColumns="False" CanUserReorderColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Name}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Grid>
+            <!-- Основная таблица -->
+            <Grid Grid.Row="1">
+                <Border Background="White" BorderBrush="#D5D9E0" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+                    <DataGrid x:Name="dataGridView2" AutoGenerateColumns="False" HeadersVisibility="Column"
+                              GridLinesVisibility="All" CanUserSortColumns="False" CanUserReorderColumns="False"
+                              CanUserResizeColumns="True" SelectionMode="Single" RowHeight="38"
+                              ColumnHeaderHeight="40" Background="White" FontSize="14">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="NN" Binding="{Binding NN}" IsReadOnly="True" Width="65" />
+                            <DataGridTextColumn Header="Название" Binding="{Binding Title, Mode=TwoWay}" Width="2*" MinWidth="140" />
+                            <DataGridTemplateColumn Header="Тип" Width="*" MinWidth="130">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                                  SelectedItem="{Binding Kind, Mode=TwoWay}" ItemsSource="{Binding Kinds}" Margin="4,2" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+                <!-- Блуждающая подсказка при редактировании -->
+                <Canvas x:Name="promptLayer" ZIndex="10">
+                    <DataGrid x:Name="dgwNamesPrompt" IsVisible="False" AutoGenerateColumns="False"
+                              HeadersVisibility="None" IsReadOnly="True" Focusable="False"
+                              CanUserSortColumns="False" CanUserReorderColumns="False" CanUserResizeColumns="False"
+                              SelectionMode="Single" Background="White" BorderBrush="#2563EB" BorderThickness="1"
+                              GridLinesVisibility="Horizontal" FontSize="14" RowHeight="32"
+                              Width="220" MinHeight="32" MaxHeight="192">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Name}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Canvas>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,51 @@
+# Результаты сборки
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/publish/
+**/artifacts/
+
+# Настройки Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Настройки Visual Studio Code
+.vscode/
+
+# Настройки JetBrains Rider
+.idea/
+*.sln.iml
+
+# Результаты тестирования
+TestResults/
+**/TestResults/
+*.trx
+coverage/
+coverage.*
+
+# Пакеты NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+# Временные файлы
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*~
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Локальные настройки
+.env
+.env.*
+!.env.example
